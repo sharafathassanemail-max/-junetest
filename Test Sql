@@ -1,0 +1,48 @@
+-- Ecommerce store
+
+CREATE TABLE nameid(
+	firstname varchar(50) NOT NULL,
+	lastname varchar(50) NOT NULL,
+	email varchar(50) unique,
+	phone varchar(50) not null
+);
+insert into nameid
+(firstname, lastname, email, phone)
+VALUES
+('Sharafat', 'Sharafat Hassan', 'sharafat@gmail.com', '03092338946'),
+('Sadaqat', 'Sadaqat Hassan', 'sadaqat@gmail.com', '03092337722'),
+('Amanat', 'Amanat Hassan', 'amanat@gmail.com', '03092336487');
+Select * from nameid
+
+
+CREATE TABLE categories (
+    category_id   INT PRIMARY KEY,
+    category_name varchar(100) NOT NULL,
+    description   TEXT
+);
+insert into categories 
+(category_id, category_name, description)
+VALUES
+('42993', 'corn flour', 'grocery'),
+('42994', 'bread', 'grocery'),
+('42995', 'eggs', 'grocery');
+select * from categories
+
+
+CREATE TABLE product (
+	productName varchar(50) NOT NULL,
+	price DECIMAL(10,2) NOT NULL,
+	category varchar(50)
+);
+insert into product 
+(productName, price, category)
+VALUES
+('National', '500', 'Flour'),
+('Bree', '400', 'Bread'),
+('NewEggs', '300', 'egg');
+
+Select * from nameid,categories,product
+limit 8
+select * from categories
+select * from product
+
